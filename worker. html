@@ -1,0 +1,101 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#171717"><title>CHAIB | لوحة العامل</title><style>
+:root{--bg:#fff;--surface:#f5f5f5;--card:#fff;--text:#171717;--muted:#777;--line:#e8e8e8;--red:#d71920;--green:#16834a;--redtint:#fff0f0;--greentint:#e8f7ef;--amber:#fff4e0;--amberc:#9a5b00;--blue:#e8f0ff;--bluec:#254db9;--shadow:0 5px 22px #0000000d}
+body.dark{--bg:#141414;--surface:#222;--card:#1c1c1c;--text:#f5f5f5;--muted:#aaa;--line:#333;--redtint:#3a1c1e;--greentint:#173525;--amber:#4a3a14;--amberc:#ffe3a8;--blue:#1f2d4d;--bluec:#bcd0ff;--shadow:0 5px 22px #0003}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:Tahoma,Arial,sans-serif;transition:.2s}
+button,input,select{font:inherit}button{cursor:pointer;border:0;border-radius:10px;padding:10px 14px;font-weight:bold;margin:3px;min-height:42px}button:active{transform:scale(.97)}:focus-visible{outline:3px solid #ff8a8f;outline-offset:2px}
+header{position:sticky;top:0;z-index:10;background:var(--card);border-bottom:1px solid var(--line);box-shadow:var(--shadow)}.top{max-width:900px;margin:auto;padding:10px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{display:flex;align-items:center;gap:10px}.brand strong{font-size:21px;letter-spacing:1px}.brand small{display:block;color:var(--muted);font-size:11px}@media(max-width:430px){.brand small{display:none}.brand strong{font-size:18px}}
+.tools{display:flex;gap:6px;align-items:center}.iconbtn{background:var(--surface);color:var(--text);border:1px solid var(--line);margin:0;min-height:40px;padding:8px 12px;font-size:13px;white-space:nowrap}.iconbtn.red{background:var(--redtint);color:var(--red);border-color:transparent}
+main{max-width:900px;margin:auto;padding:16px 14px 50px}.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:var(--shadow)}
+h2{font-size:18px;margin:16px 0 8px}label{display:block;font-size:13px;font-weight:bold;margin:12px 0 6px}input,select{width:100%;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+.blue{background:var(--red);color:#fff}.soft{background:var(--surface);color:var(--text);border:1px solid var(--line)}.red{background:var(--redtint);color:var(--red)}.green{background:var(--greentint);color:var(--green)}.info{background:var(--blue);color:var(--bluec)}
+.tabs{display:flex;gap:22px;border-bottom:1px solid var(--line);margin-bottom:12px;overflow:auto}.tabs button{background:none;color:var(--text);border-radius:0;padding:8px 0;margin:0;border-bottom:2px solid transparent;white-space:nowrap}.tabs .on{color:var(--red);border-bottom-color:var(--red)}
+.badge{background:var(--red);color:#fff;border-radius:20px;font-size:11px;padding:2px 7px;margin-inline-start:4px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat{background:var(--surface);border-radius:12px;padding:14px;text-align:center;font-size:13px}.stat b{display:block;font-size:21px;color:var(--red);margin-bottom:3px}
+.item{border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;background:var(--card)}.row{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px;line-height:1.8}
+.pill{font-size:11px;border-radius:20px;padding:5px 9px;background:var(--surface)}.p-confirming{background:var(--amber);color:var(--amberc)}.p-confirmed{background:var(--blue);color:var(--bluec)}.p-delivery{background:var(--blue);color:var(--bluec)}.p-delivered{background:var(--greentint);color:var(--green)}.p-rejected,.p-returned{background:var(--redtint);color:var(--red)}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#222;color:#fff;padding:12px 18px;border-radius:10px;z-index:30;display:none;font-size:13px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+a.btnlink{display:inline-block;text-decoration:none;border-radius:10px;padding:11px 14px;margin:3px;font-weight:bold;font-size:14px}
+.hidden{display:none!important}@media(min-width:600px){.stats{grid-template-columns:repeat(4,1fr)}}
+</style></head><body><header><div class="top"><div class="brand"><div><strong>CHAIB</strong><small>لوحة عامل تأكيد الطلبيات</small></div></div><div class="tools"><button class="iconbtn" id="themeBtn" aria-label="تبديل الوضع الداكن">🌙 الوضع الداكن</button><button class="iconbtn red hidden" id="outBtn" onclick="logout()">خروج</button></div></div></header><main id="app"><p class="muted" style="text-align:center;padding:40px">جاري التحميل...</p></main><p class="muted" style="text-align:center;margin:0 0 30px">النسخة 15 — Supabase</p><div class="toast" id="toast"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.111.0"></script>
+<script>
+const SB_URL='https://yjznyzxwrftuukjbdlbj.supabase.co',SB_KEY='sb_publishable_cbq_9M334M-oVzYaHO1sZw_n1tN2F2x';
+const sb=supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+const ST={new:'جديد',confirming:'قيد التأكيد',confirmed:'مؤكد',rejected:'مرفوض',delivery:'لدى شركة الشحن',delivered:'تم التسليم',returned:'مرتجع'};
+const CARRIERS=['Yalidine','ZR Express','Procolis','Maystro Delivery','Noest','EcoTrack','شركة أخرى'],REASONS=['لم يرد على الهاتف','ألغى الطلب','رقم خاطئ','طلب مكرر','عنوان غير مكتمل','سبب آخر'];
+const $=id=>document.getElementById(id),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),money=n=>Number(n||0).toLocaleString('fr-FR')+' دج';
+let code=localStorage.getItem('chaib_worker_code')||'',ME=null,ORDERS=[],STAT=null,view='new',sig='',prevFresh=-1,actx=null,busy=false;
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.t);toast.t=setTimeout(()=>t.style.display='none',2600)}
+function phoneIntl(p){return String(p).replace(/\D/g,'').replace(/^0/,'213')}
+function telNum(p){return esc(String(p).replace(/[^\d+]/g,''))}
+async function rpc(fn,args){try{const {data,error}=await sb.rpc(fn,args);if(error)throw error;return data}catch(e){console.error(e);toast('تعذر الاتصال بالخادم');return null}}
+function conv(o){return{...o,ship:o.ship_company?{company:o.ship_company,tracking:o.ship_tracking||''}:null,createdAt:Date.parse(o.created_at)}}
+async function refresh(force){
+ if(!code){render();return}
+ const [r,s]=await Promise.all([rpc('worker_orders',{p_code:code}),rpc('worker_stats',{p_code:code})]);
+ if(r===null){if(!ME)render();return}
+ if(r.error){code='';ME=null;localStorage.removeItem('chaib_worker_code');render();toast('الكود غير صالح أو الحساب موقوف');return}
+ ME={name:r.name,rate:r.rate,paid:r.paid};
+ const ns=JSON.stringify([r.orders,s]);
+ if(!force&&ns===sig)return;
+ sig=ns;ORDERS=r.orders.map(conv);STAT=s&&!s.error?s:null;render()
+}
+async function loginByCode(){
+ const c=$('wcode').value.trim();if(!c)return;
+ const r=await rpc('worker_login',{p_code:c});if(r===null)return;
+ if(r.error){toast('الكود غير صحيح، أو محاولات كثيرة: انتظر قليلاً');return}
+ code=c;localStorage.setItem('chaib_worker_code',c);sig='';await refresh(true)
+}
+function logout(){code='';ME=null;ORDERS=[];STAT=null;sig='';prevFresh=-1;localStorage.removeItem('chaib_worker_code');render()}
+async function run(fn,args,msg){
+ if(busy)return false;busy=true;const r=await rpc(fn,{p_code:code,...args});busy=false;
+ if(r===null)return false;
+ let ok=false;
+ if(r.error==='taken')toast('سبقك عامل آخر إلى هذا الطلب');
+ else if(r.error==='state')toast('تغيّرت حالة الطلب، تم تحديث القائمة');
+ else if(r.error==='invalid'){code='';localStorage.removeItem('chaib_worker_code');toast('الكود لم يعد صالحاً')}
+ else if(r.error)toast('تعذر تنفيذ العملية');
+ else{ok=true;if(msg)toast(msg)}
+ await refresh(true);return ok
+}
+function claim(id){run('worker_claim',{p_id:id},'تم استلام الطلب، اتصل بالزبون الآن').then(ok=>{if(ok){view='mine';render()}})}
+function release(id){run('worker_release',{p_id:id})}
+function confirmO(id){run('worker_confirm',{p_id:id},'تم التأكيد. أرسله الآن لشركة الشحن')}
+function rejectO(id){run('worker_reject',{p_id:id,p_reason:$('rj_'+id).value},'تم رفض الطلب وإرجاع المخزون')}
+function shipO(id){const c=$('co_'+id).value,t=$('tr_'+id).value.trim().slice(0,60);if(!c){toast('اختر شركة الشحن');return}run('worker_ship',{p_id:id,p_company:c,p_tracking:t},'تم إرسال الطلب لشركة الشحن')}
+const armed={};function twice(k,m){if(armed[k]){delete armed[k];return true}armed[k]=1;toast(m+' — اضغط الزر مرة أخرى للتأكيد');setTimeout(()=>delete armed[k],4000);return false}
+function deliverO(id){if(!twice('d'+id,'تأكيد أن الزبون استلم الطلب'))return;run('worker_deliver',{p_id:id},'تم التسليم. أُضيفت العمولة')}
+function returnO(id){if(!twice('r'+id,'تأكيد أن الطلب رجع ولم يُسلَّم'))return;run('worker_return',{p_id:id},'سُجّل كمرتجع وأُرجع المخزون')}
+function copyShip(id){const o=ORDERS.find(x=>x.id===id);if(!o)return;const t=['الاسم: '+o.name,'الهاتف: '+o.phone,'الولاية: '+o.wilaya,'البلدية: '+o.commune,'المنتج: '+o.product+' × '+o.qty,'المبلغ عند الاستلام: '+money(o.total),'رقم الطلب: '+o.id].join('\n');navigator.clipboard?.writeText(t).then(()=>toast('تم نسخ بيانات الشحن')).catch(()=>toast('تعذر النسخ تلقائياً'))}
+function ago(o){const t=o.createdAt;if(!t)return 'وقت غير معروف';const m=Math.floor((Date.now()-t)/60000);return m<1?'الآن':m<60?'منذ '+m+' د':m<1440?'منذ '+Math.floor(m/60)+' س':'منذ '+Math.floor(m/1440)+' يوم'}
+function card(o){const st=o.status,mine=st!=='new';let h=`<div class="item"><div class="row"><b>${esc(o.id)}</b><span class="pill p-${st}">${esc(ST[st]||st)}</span></div><p class="muted">${esc(o.product)} × ${o.qty} • <b>${money(o.total)}</b><br>${esc(o.wilaya)} / ${esc(o.commune)}`;
+if(mine)h+=`<br>👤 ${esc(o.name)} ${st==='confirming'&&o.phone?' • <a href="tel:'+telNum(o.phone)+'" style="color:inherit">'+esc(o.phone)+'</a>':''}`;if(o.ship)h+=`<br>🚚 ${esc(o.ship.company)}${o.ship.tracking?' — '+esc(o.ship.tracking):''}`;if(o.reason&&st==='rejected')h+=`<br>سبب الرفض: ${esc(o.reason)}`;h+='<br>⏱ '+ago(o)+'</p>';
+if(st==='new')h+=`<button class="blue" onclick="claim('${esc(o.id)}')">استلام الطلب</button>`;
+if(st==='confirming'&&o.phone){const msg=encodeURIComponent('السلام عليكم '+o.name+'، معك متجر CHAIB بخصوص طلبك: '+o.product+' × '+o.qty+' بمبلغ '+money(o.total)+'. هل تؤكد الطلب؟');h+=`<div><a class="btnlink green" href="tel:${telNum(o.phone)}">📞 اتصال</a><a class="btnlink info" target="_blank" rel="noopener" href="https://wa.me/${phoneIntl(o.phone)}?text=${msg}">واتساب</a></div><div class="g2"><button class="green" onclick="confirmO('${esc(o.id)}')">✓ تأكيد الطلب</button><button class="soft" onclick="release('${esc(o.id)}')">إرجاع للقائمة</button></div><label>سبب الرفض (إن رفض الزبون)</label><select id="rj_${esc(o.id)}">${REASONS.map(r=>`<option>${r}</option>`).join('')}</select><button class="red" onclick="rejectO('${esc(o.id)}')">✕ رفض الطلب</button>`}
+if((st==='confirmed'||st==='delivery')&&o.phone)h+=`<div><a class="btnlink green" href="tel:${telNum(o.phone)}">📞 اتصال بالزبون</a></div>`;
+if(st==='confirmed')h+=`<div class="g2"><div><label>شركة الشحن</label><select id="co_${esc(o.id)}"><option value="">اختر...</option>${CARRIERS.map(c=>`<option>${c}</option>`).join('')}</select></div><div><label>رقم التتبع (اختياري)</label><input id="tr_${esc(o.id)}" dir="ltr"></div></div><button class="soft" onclick="copyShip('${esc(o.id)}')">نسخ بيانات الشحن</button><button class="blue" onclick="shipO('${esc(o.id)}')">إرسال إلى شركة الشحن</button>`;
+if(st==='delivery')h+=`<div class="g2"><button class="green" onclick="deliverO('${esc(o.id)}')">تم التسليم</button><button class="red" onclick="returnO('${esc(o.id)}')">مرتجع</button></div>`;
+return h+'</div>'}
+function sec(t,list){return list.length?`<h2>${t} (${list.length})</h2>${list.map(card).join('')}`:''}
+function ping(){toast('طلب جديد وصل!');try{navigator.vibrate&&navigator.vibrate(200);if(actx){const o=actx.createOscillator(),g=actx.createGain();o.connect(g);g.connect(actx.destination);o.frequency.value=880;g.gain.value=.15;o.start();setTimeout(()=>o.stop(),250)}}catch(e){}}
+document.addEventListener('click',()=>{try{actx=actx||new(window.AudioContext||window.webkitAudioContext)()}catch(e){}},{once:true});
+function render(){
+ const app=$('app');$('outBtn').classList.add('hidden');
+ if(!code||!ME){app.innerHTML=`<div class="box" style="max-width:420px;margin:30px auto"><h2>دخول العامل</h2><p class="muted">أدخل كود الدخول الذي أعطاك إياه المدير.</p><label>كود الدخول</label><input id="wcode" inputmode="numeric" autocomplete="one-time-code" onkeydown="if(event.key==='Enter')loginByCode()"><button class="blue" style="width:100%;margin:12px 0 0" onclick="loginByCode()">دخول</button></div>`;return}
+ $('outBtn').classList.remove('hidden');
+ const fresh=ORDERS.filter(o=>o.status==='new'),mine=ORDERS.filter(o=>o.status!=='new');
+ if(prevFresh>=0&&fresh.length>prevFresh)ping();prevFresh=fresh.length;
+ const tabs=`<div class="tabs"><button class="${view==='new'?'on':''}" onclick="view='new';render()">طلبات جديدة${fresh.length?`<span class="badge">${fresh.length}</span>`:''}</button><button class="${view==='mine'?'on':''}" onclick="view='mine';render()">طلباتي</button><button class="${view==='stats'?'on':''}" onclick="view='stats';render()">عمولتي</button></div>`;let b='';
+ if(view==='new')b=fresh.length?fresh.map(card).join(''):'<p class="muted" style="text-align:center;padding:30px">لا توجد طلبات جديدة الآن. تتحدث القائمة تلقائياً.</p>';
+ if(view==='mine'){const g=k=>mine.filter(o=>o.status===k);b=sec('قيد التأكيد',g('confirming'))+sec('مؤكدة — بانتظار الإرسال للشحن',g('confirmed'))+sec('لدى شركة الشحن',g('delivery'))+sec('منتهية',mine.filter(o=>['delivered','rejected','returned'].includes(o.status)).slice(0,15))||'<p class="muted" style="text-align:center;padding:30px">لم تستلم أي طلب بعد.</p>'}
+ if(view==='stats'){const by=(STAT&&STAT.by)||{},n=Object.values(by).reduce((a,b)=>a+Number(b),0),del=Number(by.delivered||0),done=del+Number(by.returned||0)+Number(by.rejected||0),rate=Number(ME.rate||0),com=del*rate,paid=Number(ME.paid||0),due=Math.max(0,com-paid),pct=done?Math.round(del/done*100):0,today=STAT?Number(STAT.today||0):0,val=STAT?Number(STAT.delivered_value||0):0,c=(x,l)=>`<div class="stat"><b>${x}</b><span>${l}</span></div>`;
+  b=`<div class="box"><h2 style="margin-top:0">حسابك — ${esc(ME.name)}</h2><div class="stats">${c(n,'إجمالي طلباتك')}${c(today,'مسلّم اليوم')}${c(del,'تم تسليمها')}${c(pct+'%','نسبة التسليم')}${c(money(rate),'عمولة الطلب المسلّم')}${c(money(com),'العمولة المستحقة')}${c(money(paid),'ما استلمته')}${c(money(due),'المتبقي لك')}${c(money(val),'قيمة المسلّم')}</div></div><div class="box"><p class="muted">${Object.keys(by).length?'تفصيل الحالات: '+Object.entries(by).map(([k,x])=>esc(ST[k]||k)+' '+x).join(' • '):'لا توجد طلبات بعد.'}<br>العمولة تُحتسب فقط على الطلبات التي بحالة «تم التسليم».</p></div>`}
+ app.innerHTML=tabs+b}
+const themeLabel=dk=>$('themeBtn').textContent=dk?'☀ الوضع الفاتح':'🌙 الوضع الداكن';
+$('themeBtn').onclick=()=>{const dk=document.body.classList.toggle('dark');localStorage.setItem('chaib_admin_theme',dk?'dark':'light');themeLabel(dk)};
+if(localStorage.getItem('chaib_admin_theme')==='dark'){document.body.classList.add('dark');themeLabel(true)}
+$('outBtn').onclick=logout;
+setInterval(()=>{const a=document.activeElement;if(code&&!busy&&!(a&&/INPUT|SELECT/.test(a.tagName)))refresh()},6000);
+if(code)refresh(true);else render();
+</script></body></html>
